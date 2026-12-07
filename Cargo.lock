@@ -779,7 +779,7 @@ dependencies = [
 [[package]]
 name = "http2"
 version = "0.5.20"
-source = "git+https://github.com/codeandsolder/cargo-patches.git?tag=wreq-transport-v0.0.1#9daeef991e0e236804a7f0fd7d803fe9cac9f998"
+source = "git+https://github.com/codeandsolder/cargo-patches.git?tag=wreq-transport-v0.0.2#f7f3160031fa6ddb6cd8eb586259c8640235bd63"
 dependencies = [
  "atomic-waker",
  "bytes",
@@ -1183,7 +1183,7 @@ checksum = "21909324aa58f5c284d91cac514c6d081210901dc372d7c8ea6a9d7e0406097a"
 [[package]]
 name = "netty"
 version = "0.2.5"
-source = "git+https://github.com/codeandsolder/cargo-patches.git?tag=wreq-transport-v0.0.1#9daeef991e0e236804a7f0fd7d803fe9cac9f998"
+source = "git+https://github.com/codeandsolder/cargo-patches.git?tag=wreq-transport-v0.0.2#f7f3160031fa6ddb6cd8eb586259c8640235bd63"
 dependencies = [
  "bytes",
  "futures-channel",
@@ -2315,7 +2315,7 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 [[package]]
 name = "wreq"
 version = "0.16.1"
-source = "git+https://github.com/codeandsolder/wreq-exp.git?rev=9afabfb1ea269fdbf87eba2717cfa0148df0a71d#9afabfb1ea269fdbf87eba2717cfa0148df0a71d"
+source = "git+https://github.com/codeandsolder/wreq-exp.git?rev=95ff30d1a91ccc471bb97beb07916daa08e94833#95ff30d1a91ccc471bb97beb07916daa08e94833"
 dependencies = [
  "base64",
  "btls",
