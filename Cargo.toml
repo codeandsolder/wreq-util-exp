@@ -44,7 +44,7 @@ ws-query = ["ws", "dep:serde", "wreq/query"]
 tower-delay = ["dep:tower", "dep:pin-project-lite", "tokio/time"]
 
 [dependencies]
-wreq = { git = "https://github.com/codeandsolder/wreq-exp.git", rev = "97322d368c8e33c2ea1afbcce557a154e15ce62c", default-features = false }
+wreq = { git = "https://github.com/codeandsolder/wreq-exp.git", rev = "9afabfb1ea269fdbf87eba2717cfa0148df0a71d", default-features = false }
 
 # Optional deps...
 
@@ -73,7 +73,7 @@ flate2 = { version = "1.1.9", optional = true, default-features = false, feature
 zstd = { version = "0.14.3", optional = true }
 
 [dev-dependencies]
-wreq = { git = "https://github.com/codeandsolder/wreq-exp.git", rev = "97322d368c8e33c2ea1afbcce557a154e15ce62c" }
+wreq = { git = "https://github.com/codeandsolder/wreq-exp.git", rev = "9afabfb1ea269fdbf87eba2717cfa0148df0a71d" }
 futures-util = { version = "0.3.31", default-features = false, features = ["std", "sink"] }
 serde_json = "1.0.151"
 tokio = { version = "1.48.0", features = ["full"] }
