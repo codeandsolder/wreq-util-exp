@@ -27,6 +27,39 @@ use super::{
     compress::{BrotliCompressor, ZlibCompressor, ZstdCompressor},
 };
 
+/// Extract TLS 1.3 suites from the combined browser cipher list in wire order.
+///
+/// The only TLS 1.3 suites currently defined by BoringSSL are handled; legacy
+/// cipher names are left to the separate TLS 1.2 cipher-list setting.
+fn tls13_ciphers_in_wire_order(cipher_list: &str) -> Vec<Tls13Cipher> {
+    cipher_list
+        .split(':')
+        .filter_map(|suite| match suite {
+            "TLS_AES_128_GCM_SHA256" => Some(Tls13Cipher::AES_128_GCM_SHA256),
+            "TLS_AES_256_GCM_SHA384" => Some(Tls13Cipher::AES_256_GCM_SHA384),
+            "TLS_CHACHA20_POLY1305_SHA256" => Some(Tls13Cipher::CHACHA20_POLY1305_SHA256),
+            _ => None,
+        })
+        .collect()
+}
+
+/// Keep the declared legacy cipher order while separating TLS 1.3 suites.
+/// Profile constants contain only ciphers supported by the native provider.
+fn legacy_ciphers_in_wire_order(cipher_list: &str) -> String {
+    cipher_list
+        .split(':')
+        .filter(|suite| {
+            !matches!(
+                *suite,
+                "TLS_AES_128_GCM_SHA256"
+                    | "TLS_AES_256_GCM_SHA384"
+                    | "TLS_CHACHA20_POLY1305_SHA256"
+            )
+        })
+        .collect::<Vec<_>>()
+        .join(":")
+}
+
 fn build_standard_emulation(
     group: &'static str,
     tls_options: TlsOptions,
