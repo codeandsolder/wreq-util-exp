@@ -3,7 +3,7 @@
     "attempt": 1,
     "id": 51038690078
   },
-  "lastAttempt": 1797936696883,
+  "lastAttempt": 1797936706020,
   "observations": [
     {
       "firstObserved": 1796697410297,
@@ -12,6 +12,10 @@
     {
       "firstObserved": 1797851717595,
       "sha": "cc92a717306cf0bb8a9c683998c7ddae11eaf4bc"
+    },
+    {
+      "firstObserved": 1797936706020,
+      "sha": "588ee8dd887999e6a13d07b587ee958682b42556"
     }
   ],
   "source": "0x676e67/wreq-util:main"
